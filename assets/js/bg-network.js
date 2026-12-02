@@ -8,33 +8,32 @@
 (function () {
   'use strict';
 
-  // --- CONFIGURATION PERSONNALISABLE ---
   const CONFIG = {
-    particleDensity: 14000,   // Densité des nœuds selon la taille de l'écran
+    particleDensity: 14000,
     maxParticles: 95,
     minParticles: 35,
-    linkDistance: 145,        // Distance max des liens entre nœuds (px)
-    mouseDistance: 190,       // Rayon d'interaction au survol (px)
-    baseSpeed: 0.45,          // Vitesse de croisière normale
+    linkDistance: 145,
+    mouseDistance: 190,
+    baseSpeed: 0.45,
 
     // Attraction (clic maintenu) & Propulsion (relâchement)
-    attractRadius: 420,       // Rayon de l'aimant quand on maintient le clic
-    attractStrength: 0.95,    // Puissance d'aspiration
-    maxChargeFrames: 90,      // Temps de charge max (~1.5s à 60 FPS)
-    launchMinForce: 10,       // Force de lancer minimum (clic court)
-    launchMaxForce: 26,       // Force de lancer maximum (clic maintenu)
-    friction: 0.985,          // Décélération progressive après un lancer
+    attractRadius: 420,
+    attractStrength: 0.95,
+    maxChargeFrames: 90,
+    launchMinForce: 10,
+    launchMaxForce: 26,
+    friction: 0.985,
 
     // Impacts sur les bords
-    impactMinSpeed: 1.4,      // Vitesse min pour déclencher des étincelles
-    bounceRestitution: 0.82,  // Rebond sur les bords (0.82 = perte légère d'énergie)
+    impactMinSpeed: 1.4,
+    bounceRestitution: 0.82,
 
     // Couleurs
-    accentColor: null,        // Auto-détecté depuis --accent-color (fallback: #ff4d4f)
+    accentColor: null,
     secondaryColor: '#3b82f6',
-    nodeOpacity: 0.8,
-    lineOpacity: 0.25,
-    mouseLineOpacity: 0.55
+    nodeOpacity: 0.85,
+    lineOpacity: 0.28,
+    mouseLineOpacity: 0.6
   };
 
   if (document.getElementById('bg-network-canvas')) return;
@@ -71,14 +70,14 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        z-index: 1;
+        z-index: 5;
       }
       main .container,
       main .container-fluid,
       #footer,
       .spiral-staircase {
         position: relative;
-        z-index: 2;
+        z-index: 6;
       }
     `;
     document.head.appendChild(style);
@@ -95,7 +94,6 @@
     const ctx = canvas.getContext('2d');
     const accentRgb = hexToRgb(getAccentColor());
     const secondaryRgb = hexToRgb(CONFIG.secondaryColor);
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width = 0;
     let height = 0;
@@ -111,17 +109,15 @@
       y: null,
       active: false,
       isDown: false,
-      charge: 0 // 0 à 1 selon la durée du clic maintenu
+      charge: 0
     };
 
-    // --- ÉTINCELLES D'IMPACT SUR LES BORDS ---
     class Spark {
       constructor(x, y, nx, ny, speed, rgb) {
         this.x = x;
         this.y = y;
         const baseAngle = Math.atan2(ny, nx);
-        const spread = (Math.random() - 0.5) * 1.4;
-        const angle = baseAngle + spread;
+        const angle = baseAngle + (Math.random() - 0.5) * 1.4;
         const vel = (Math.random() * 0.55 + 0.35) * Math.min(speed * 0.65, 10);
         this.vx = Math.cos(angle) * vel;
         this.vy = Math.sin(angle) * vel;
@@ -148,12 +144,11 @@
       }
     }
 
-    // --- ONDE D'IMPACT SUR UN BORD ---
     class WallImpact {
       constructor(x, y, side, speed, rgb) {
         this.x = x;
         this.y = y;
-        this.side = side; // 'left' | 'right' | 'top' | 'bottom'
+        this.side = side;
         this.radius = 4;
         const intensity = Math.min(speed / 12, 1.5);
         this.maxRadius = 24 + intensity * 48;
@@ -185,14 +180,12 @@
           endAngle = Math.PI * 2;
         }
 
-        // Demi-onde qui se propage depuis le mur
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, startAngle, endAngle);
         ctx.strokeStyle = `rgba(${this.rgb}, ${this.alpha})`;
         ctx.lineWidth = this.lineWidth;
         ctx.stroke();
 
-        // Flash lumineux collé au bord
         const glowRadius = Math.max(6, this.radius * 0.45);
         const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowRadius);
         grad.addColorStop(0, `rgba(${this.rgb}, ${this.alpha * 0.65})`);
@@ -204,7 +197,6 @@
       }
     }
 
-    // --- ONDE DE CHOC AU RELÂCHEMENT DU CLIC ---
     class Shockwave {
       constructor(x, y, charge) {
         this.x = x;
@@ -252,7 +244,6 @@
       }
     }
 
-    // --- NŒUDS / BOULES DU RÉSEAU ---
     class Particle {
       constructor() {
         this.x = Math.random() * width;
@@ -261,7 +252,7 @@
         this.cruiseSpeed = (Math.random() * 0.6 + 0.4) * CONFIG.baseSpeed;
         this.vx = Math.cos(angle) * this.cruiseSpeed;
         this.vy = Math.sin(angle) * this.cruiseSpeed;
-        this.radius = Math.random() * 2 + 1.5;
+        this.radius = Math.random() * 2 + 1.6;
         this.isAccent = Math.random() < 0.38;
         this.prevX = this.x;
         this.prevY = this.y;
@@ -272,7 +263,6 @@
         this.prevY = this.y;
 
         if (mouse.active && mouse.isDown) {
-          // Forte attraction vers le curseur quand le clic est maintenu
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
           const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
@@ -282,18 +272,15 @@
             const nx = dx / dist;
             const ny = dy / dist;
 
-            // Aspiration + léger mouvement orbital pour éviter qu'elles ne s'empilent en 1 pixel
             this.vx += nx * pull - ny * pull * 0.22;
             this.vy += ny * pull + nx * pull * 0.22;
 
-            // Amortissement proche du centre pour les garder groupées autour du curseur
             if (dist < 45) {
               this.vx *= 0.88;
               this.vy *= 0.88;
             }
           }
         } else {
-          // Légère interaction au survol simple
           if (mouse.active) {
             const dx = mouse.x - this.x;
             const dy = mouse.y - this.y;
@@ -304,7 +291,6 @@
             }
           }
 
-          // Retour progressif à la vitesse de croisière après un lancer
           const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
           if (currentSpeed > this.cruiseSpeed) {
             this.vx *= CONFIG.friction;
@@ -315,7 +301,6 @@
           }
         }
 
-        // Plafond de vitesse pour éviter de traverser les murs
         const maxVel = 28;
         const speedNow = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
         if (speedNow > maxVel) {
@@ -328,7 +313,6 @@
 
         const rgb = this.isAccent ? accentRgb : secondaryRgb;
 
-        // Détection des collisions avec les 4 bords de l'écran
         if (this.x <= this.radius) {
           const impactSpeed = Math.abs(this.vx);
           this.x = this.radius;
@@ -358,7 +342,6 @@
         const rgb = this.isAccent ? accentRgb : secondaryRgb;
         const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
 
-        // Traînée lumineuse quand la boule est lancée rapidement
         if (speed > 2.5) {
           ctx.beginPath();
           ctx.moveTo(this.prevX, this.prevY);
@@ -375,7 +358,6 @@
       }
     }
 
-    // Propulsion de toutes les boules proches au relâchement du clic
     function releaseLaunch() {
       if (!mouse.isDown) return;
 
@@ -402,7 +384,6 @@
             ny = dy / dist;
           }
 
-          // Plus la boule est proche du curseur, plus elle est éjectée fort
           const falloff = 1 - (dist / launchRadius) * 0.65;
           const force = launchPower * falloff * (0.85 + Math.random() * 0.35);
 
@@ -415,7 +396,6 @@
       mouse.charge = 0;
     }
 
-    // Aura visuelle autour du curseur pendant l'attraction
     function drawAttractionAura() {
       if (!mouse.active || !mouse.isDown) return;
 
@@ -453,8 +433,6 @@
 
       while (particles.length < targetCount) particles.push(new Particle());
       while (particles.length > targetCount) particles.pop();
-
-      if (prefersReducedMotion) renderFrame(false);
     }
 
     function drawConnections() {
@@ -504,38 +482,32 @@
       }
     }
 
-    function renderFrame(shouldUpdate = true) {
+    function renderFrame() {
       ctx.clearRect(0, 0, width, height);
 
-      if (shouldUpdate) {
-        if (mouse.isDown) {
-          mouse.charge = Math.min(1, mouse.charge + 1 / CONFIG.maxChargeFrames);
-        }
+      if (mouse.isDown) {
+        mouse.charge = Math.min(1, mouse.charge + 1 / CONFIG.maxChargeFrames);
+      }
 
-        for (let i = 0; i < particles.length; i++) {
-          particles[i].update();
-        }
+      for (let i = 0; i < particles.length; i++) particles[i].update();
 
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          shockwaves[i].update();
-          if (shockwaves[i].alpha <= 0.02 || shockwaves[i].radius >= shockwaves[i].maxRadius) {
-            shockwaves.splice(i, 1);
-          }
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        shockwaves[i].update();
+        if (shockwaves[i].alpha <= 0.02 || shockwaves[i].radius >= shockwaves[i].maxRadius) {
+          shockwaves.splice(i, 1);
         }
+      }
 
-        for (let i = wallImpacts.length - 1; i >= 0; i--) {
-          wallImpacts[i].update();
-          if (wallImpacts[i].alpha <= 0.02 || wallImpacts[i].radius >= wallImpacts[i].maxRadius) {
-            wallImpacts.splice(i, 1);
-          }
+      for (let i = wallImpacts.length - 1; i >= 0; i--) {
+        wallImpacts[i].update();
+        if (wallImpacts[i].alpha <= 0.02 || wallImpacts[i].radius >= wallImpacts[i].maxRadius) {
+          wallImpacts.splice(i, 1);
         }
+      }
 
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          sparks[i].update();
-          if (sparks[i].life <= 0) {
-            sparks.splice(i, 1);
-          }
-        }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        sparks[i].update();
+        if (sparks[i].life <= 0) sparks.splice(i, 1);
       }
 
       drawConnections();
@@ -548,11 +520,10 @@
     }
 
     function animate() {
-      renderFrame(true);
+      renderFrame();
       animationId = window.requestAnimationFrame(animate);
     }
 
-    // --- ÉVÉNEMENTS SOURIS ---
     window.addEventListener('mousemove', (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
@@ -560,7 +531,7 @@
     }, { passive: true });
 
     window.addEventListener('mousedown', (e) => {
-      if (e.button !== 0 || prefersReducedMotion) return;
+      if (e.button !== 0) return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
@@ -568,10 +539,8 @@
       mouse.charge = 0;
     }, { passive: true });
 
-    window.addEventListener('mouseup', () => {
-      if (prefersReducedMotion) return;
-      releaseLaunch();
-    }, { passive: true });
+    window.addEventListener('mouseup', releaseLaunch, { passive: true });
+    window.addEventListener('dragend', releaseLaunch, { passive: true });
 
     window.addEventListener('mouseleave', () => {
       if (mouse.isDown) releaseLaunch();
@@ -584,9 +553,8 @@
       mouse.active = false;
     });
 
-    // --- SUPPORT TACTILE (MOBILE) ---
     window.addEventListener('touchstart', (e) => {
-      if (prefersReducedMotion || !e.touches.length) return;
+      if (!e.touches.length) return;
       mouse.x = e.touches[0].clientX;
       mouse.y = e.touches[0].clientY;
       mouse.active = true;
@@ -601,14 +569,11 @@
     }, { passive: true });
 
     window.addEventListener('touchend', () => {
-      if (prefersReducedMotion) return;
       releaseLaunch();
       mouse.active = false;
     }, { passive: true });
 
-    // Pause si l'onglet est caché
     document.addEventListener('visibilitychange', () => {
-      if (prefersReducedMotion) return;
       if (document.hidden) {
         if (animationId) {
           cancelAnimationFrame(animationId);
@@ -622,7 +587,8 @@
     window.addEventListener('resize', resize);
 
     resize();
-    if (!prefersReducedMotion) animate();
+    animate();
+    console.log('[bg-network] Actif !');
   }
 
   if (document.readyState === 'loading') {
