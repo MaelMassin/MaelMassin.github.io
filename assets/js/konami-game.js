@@ -109,6 +109,9 @@
   let canvas = null;
   let ctx = null;
   let rafId = null;
+  let lastTime = 0;
+  let accumulator = 0;
+  const FIXED_STEP = 1000 / 60; // Vitesse verrouillée à 60 FPS même sur écran 120/144/240 Hz
 
   let state = 'start'; // 'start' | 'playing' | 'gameover'
   let score = 0;
@@ -898,8 +901,18 @@
     ctx.restore();
   }
 
-  function loop() {
-    update();
+  function loop(now) {
+    if (!isOpen) return;
+    if (!lastTime) lastTime = now;
+    const elapsed = Math.min(now - lastTime, 100); // Évite les sauts si l'onglet était en pause
+    lastTime = now;
+    accumulator += elapsed;
+
+    while (accumulator >= FIXED_STEP) {
+      update();
+      accumulator -= FIXED_STEP;
+    }
+
     draw();
     rafId = window.requestAnimationFrame(loop);
   }
@@ -937,12 +950,18 @@
     isOpen = true;
     state = 'start';
     frameCount = 0;
+    lastTime = 0;
+    accumulator = 0;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
     if (!modalEl) buildModal();
     modalEl.style.display = 'flex';
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     SFX.unlock();
-    loop();
+    rafId = window.requestAnimationFrame(loop);
   }
 
   function closeGame() {
