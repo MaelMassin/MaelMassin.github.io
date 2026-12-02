@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Maël Massin — Portfolio R&amp;T, Cybersécurité &amp; Création 3D</title>
+  <meta name="description" content="Portfolio professionnel de Maël Massin, étudiant en BUT Réseaux et Télécommunications à l'IUT de Béthune. Projets réseaux, cybersécurité, Blender 3D et jeu vidéo.">
+  <meta name="keywords" content="Maël Massin, réseaux, télécoms, cybersécurité, programmation, cisco, linux, blender, unreal engine, portfolio">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+  <!-- Preloader Cinématique -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-ring"></div>
+    <div class="preloader-text">&gt;_ Initialisation du Portfolio</div>
+  </div>
+
+  <!-- Barre de Navigation Flottante -->
+  <header id="header" class="header">
+    <div class="container container-fluid">
+      <a href="#hero" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <h1>Maël Massin</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#hero" class="active">Accueil</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#resume">Parcours</a></li>
+          <li><a href="#portfolio">Compétences</a></li>
+          <li><a href="#projets-perso">Projets 3D &amp; Jeu</a></li>
+          <li>
+            <a href="assets/img/Cv-Mael-Massin.pdf" download="Cv-Mael-Massin.pdf" class="btn-primary header-cta">
+              <i class="bi bi-download"></i> CV
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="mobile-nav-toggle bi bi-list" aria-label="Ouvrir le menu"></button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- =========================================================
+         HERO SECTION — SPLIT CYBER CINÉMATIQUE
+    ========================================================== -->
+    <section id="hero" class="hero">
+      <img src="assets/img/profile/profile-bg-5.webp" alt="" class="hero-bg-img">
+      <div class="hero-vignette"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Colonne gauche : Identité & CTAs -->
+          <div class="hero-content">
+            <div class="hero-status-pill">
+              <span class="pulse-dot"></span>
+              <span>SYSTEM ONLINE // BUT R&amp;T — IUT DE BÉTHUNE</span>
+            </div>
+
+            <h1 class="hero-title">
+              Bonjour, je suis <br>
+              <span class="gradient-text" data-scramble>Maël Massin</span>.
+            </h1>
+
+            <div class="hero-terminal-line">
+              <span class="prompt-user">mael@rt-lab:~$</span>
+              <span>whoami &rarr; Je suis un</span>
+              <span class="typed" data-typed-items="étudiant en BUT R&amp;T,passionné de cybersécurité,futur expert Réseaux &amp; Télécoms,créateur 3D &amp; Game Dev"></span>
+            </div>
+
+            <p class="hero-lead">
+              Explorateur des infrastructures réseaux, de l'administration Linux et de la cybersécurité, tout en cultivant ma créativité à travers la modélisation 3D sous Blender et le développement sur Unreal Engine.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn-primary">
+                <i class="bi bi-compass"></i> Explorer mon Portfolio
+              </a>
+              <a href="#projets-perso" class="btn-secondary">
+                <i class="bi bi-badge-3d"></i> Voir mes Créations 3D
+              </a>
+            </div>
+
+            <div class="hero-social-row">
+              <div class="social-links">
+                <a href="https://www.linkedin.com/in/ma%C3%ABl-massin-82173435a" target="_blank" rel="noopener" aria-label="LinkedIn">
+                  <i class="bi bi-linkedin"></i>
+                </a>
+                <a href="https://github.com/MaelMassin" target="_blank" rel="noopener" aria-label="GitHub">
+                  <i class="bi bi-github"></i>
+                </a>
+              </div>
+              <span class="hero-hint-network">
+                <i class="bi bi-stars"></i> Astuce : maintiens le clic dans le fond pour attirer le réseau
+              </span>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Console Cyber Interactive -->
+          <div class="hero-console" data-tilt data-tilt-max="6">
+            <div class="console-topbar">
+              <div class="console-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="console-title">mael_profile.json — ssh://iut-bethune</span>
+              <span style="font-family:var(--mono-font); font-size:0.7rem; color:var(--accent-emerald);">● LIVE</span>
+            </div>
+
+            <div class="console-body">
+              <div class="console-line">
+                <span class="cmd">$</span>
+                <span>cat identity.json</span>
+              </div>
+              <div style="padding-left: 12px; color: #94a3b8;">
+                {<br>
+                &nbsp;&nbsp;<span class="key-json">"nom"</span>: <span class="val-json">"Maël Massin"</span>,<br>
+                &nbsp;&nbsp;<span class="key-json">"formation"</span>: <span class="val-json">"BUT Réseaux &amp; Télécoms (2e année)"</span>,<br>
+                &nbsp;&nbsp;<span class="key-json">"etablissement"</span>: <span class="val-json">"IUT de Béthune"</span>,<br>
+                &nbsp;&nbsp;<span class="key-json">"specialites"</span>: [<span class="val-json">"Réseaux"</span>, <span class="val-json">"Linux"</span>, <span class="val-json">"Cybersécurité"</span>],<br>
+                &nbsp;&nbsp;<span class="key-json">"passions_3d"</span>: [<span class="val-json">"Blender"</span>, <span class="val-json">"Unreal Engine"</span>]<br>
+                }
+              </div>
+
+              <div class="hero-metrics-grid">
+                <div class="hero-metric">
+                  <strong data-count-to="5">5</strong>
+                  <span>Compétences BUT</span>
+                </div>
+                <div class="hero-metric">
+                  <strong data-count-to="17">17</strong>
+                  <span>Bilans d'AC</span>
+                </div>
+                <div class="hero-metric">
+                  <strong data-count-to="2" data-count-suffix="e">2e</strong>
+                  <span>Année R&amp;T</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Défiler vers le bas">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         RUBAN TECHNOLOGIQUE INFINI (MARQUEE)
+    ========================================================== -->
+    <div class="tech-marquee-wrap" aria-label="Technologies et outils">
+      <div class="tech-marquee-track">
+        <span class="tech-pill"><i class="bi bi-hdd-network"></i> Cisco IOS &amp; VLAN</span>
+        <span class="tech-pill"><i class="bi bi-terminal"></i> Linux / Bash</span>
+        <span class="tech-pill"><i class="bi bi-filetype-py"></i> Python</span>
+        <span class="tech-pill"><i class="bi bi-shield-lock"></i> Cybersécurité</span>
+        <span class="tech-pill"><i class="bi bi-box"></i> Blender 3D &amp; Shaders PBR</span>
+        <span class="tech-pill"><i class="bi bi-controller"></i> Unreal Engine</span>
+        <span class="tech-pill"><i class="bi bi-telephone-inbound"></i> Téléphonie IP (ToIP)</span>
+        <span class="tech-pill"><i class="bi bi-activity"></i> Wireshark &amp; Analyse Trames</span>
+        <span class="tech-pill"><i class="bi bi-code-slash"></i> HTML5 / CSS3</span>
+        <!-- Duplication fluide pour boucle infinie -->
+        <span class="tech-pill"><i class="bi bi-hdd-network"></i> Cisco IOS &amp; VLAN</span>
+        <span class="tech-pill"><i class="bi bi-terminal"></i> Linux / Bash</span>
+        <span class="tech-pill"><i class="bi bi-filetype-py"></i> Python</span>
+        <span class="tech-pill"><i class="bi bi-shield-lock"></i> Cybersécurité</span>
+        <span class="tech-pill"><i class="bi bi-box"></i> Blender 3D &amp; Shaders PBR</span>
+        <span class="tech-pill"><i class="bi bi-controller"></i> Unreal Engine</span>
+        <span class="tech-pill"><i class="bi bi-telephone-inbound"></i> Téléphonie IP (ToIP)</span>
+        <span class="tech-pill"><i class="bi bi-activity"></i> Wireshark &amp; Analyse Trames</span>
+        <span class="tech-pill"><i class="bi bi-code-slash"></i> HTML5 / CSS3</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ABOUT SECTION
+    ========================================================== -->
+    <section id="about" class="about">
+      <div class="container section-title">
+        <span class="subtitle" data-scramble>À propos de moi</span>
+        <h2>Profil &amp; Compétences Techniques</h2>
+        <p>Actuellement étudiant en BUT Réseaux &amp; Télécommunications à l'IUT de Béthune, ce portfolio présente mes projets universitaires et personnels.</p>
+      </div>
+
+      <div class="container">
+        <div class="about-grid">
+
+          <!-- Carte Profil -->
+          <div class="profile-card text-center" data-tilt data-tilt-max="5">
+            <div class="profile-avatar">
+              <img src="assets/img/profile/profile-square-3.webp" alt="Maël Massin">
+            </div>
+            <h3>Maël Massin</h3>
+            <span class="role">Étudiant en BUT R&amp;T</span>
+
+            <div class="profile-quick-badges">
+              <span><i class="bi bi-geo-alt"></i> IUT de Béthune</span>
+              <span><i class="bi bi-shield-check"></i> Réseaux &amp; Cyber</span>
+              <span><i class="bi bi-box"></i> Créatif 3D</span>
+            </div>
+
+            <div style="margin-top: 28px;">
+              <a href="assets/img/Cv-Mael-Massin.pdf" download="Cv-Mael-Massin.pdf" class="btn-primary w-100">
+                <i class="bi bi-download"></i> Télécharger mon CV
+              </a>
+            </div>
+          </div>
+
+          <!-- Carte Bio & Barres animées -->
+          <div class="profile-card">
+            <h3>Transformer les idées en réalité numérique</h3>
+            <p style="margin-bottom: 20px;">
+              Passionné par l'administration des systèmes et la configuration des infrastructures réseaux, je consolide mes compétences techniques à travers des projets concrets, des SAÉ immersives et des créations 3D interactives.
+            </p>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <i class="bi bi-briefcase"></i>
+                <div>
+                  <span style="font-size: 0.82rem; display: block; color: var(--default-color);">Niveau actuel</span>
+                  <strong>BUT 2ème Année</strong>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="bi bi-mortarboard"></i>
+                <div>
+                  <span style="font-size: 0.82rem; display: block; color: var(--default-color);">Diplôme obtenu</span>
+                  <strong>Bachelier Général</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills-showcase">
+              <h3>Compétences Techniques</h3>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Réseau (LAN/WAN, Adressage IP)</span>
+                  <span class="skill-percent">50%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" data-width="50%" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Télécommunications (Supports physiques, signaux)</span>
+                  <span class="skill-percent">45%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" data-width="45%" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Systèmes &amp; Administration (Linux, Bash)</span>
+                  <span class="skill-percent">45%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" data-width="45%" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" style="margin-bottom: 0;">
+                <div class="skill-info">
+                  <span class="skill-name">Programmation (Python, HTML, CSS)</span>
+                  <span class="skill-percent">50%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" data-width="50%" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RESUME SECTION — EXPÉRIENCE & PARCOURS ACADÉMIQUE
+    ========================================================== -->
+    <section id="resume" class="resume section">
+      <div class="container section-title">
+        <span class="subtitle" data-scramble>Parcours</span>
+        <h2>Expériences &amp; Formation</h2>
+        <p>Mon cheminement académique et mes premières immersions dans le monde professionnel.</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-5">
+
+          <!-- Colonne Expériences -->
+          <div class="col-lg-6">
+            <div class="experience-section">
+              <div class="section-header">
+                <div class="header-content">
+                  <span class="section-badge">Expérience</span>
+                  <h2>Mon Parcours Professionnel</h2>
+                </div>
+              </div>
+
+              <div class="experience-cards">
+                <div class="exp-card featured">
+                  <div class="card-header">
+                    <div class="company-logo">
+                      <i class="bi bi-building"></i>
+                    </div>
+                    <div class="period-badge">Juillet – Août 2026</div>
+                  </div>
+                  <div class="card-body">
+                    <h3>Agent de déchetterie</h3>
+                    <p class="company-name">Urbaser Environnement — Métropole Européenne de Lille</p>
+                    <span class="duration">2 mois</span>
+                    <p class="description">Accueil, conseil, orientation des usagers et gestion opérationnelle du site.</p>
+                  </div>
+                </div>
+
+                <div class="exp-card">
+                  <div class="card-header">
+                    <div class="company-logo">
+                      <i class="bi bi-buildings"></i>
+                    </div>
+                    <div class="period-badge">2025</div>
+                  </div>
+                  <div class="card-body">
+                    <h3>Employé polyvalent au restaurant McDonald's</h3>
+                    <p class="company-name">McDonald's d'Hallennes-lez-Haubourdin</p>
+                    <span class="duration">1 mois</span>
+                    <p class="description">Postes : fritures, cuisson des viandes, cuisson des pains, assemblage des sandwichs, nettoyage du local poubelle et vidange des poubelles dans le compacteur.</p>
+                    <div class="skills-tags">
+                      <span class="skill-tag">Polyvalence</span>
+                      <span class="skill-tag">Esprit d'équipe</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="exp-card">
+                  <div class="card-header">
+                    <div class="company-logo">
+                      <i class="bi bi-basket"></i>
+                    </div>
+                    <div class="period-badge">Octobre 2023</div>
+                  </div>
+                  <div class="card-body">
+                    <h3>La Pioche — Stage Solidaire</h3>
+                    <p class="company-name">Épicerie solidaire d'Haubourdin</p>
+                    <span class="duration">5 jours — Vacances d'octobre</span>
+                    <p class="description">Réception, tri de marchandises, mise en rayon, inscriptions et aide en caisse.</p>
+                  </div>
+                </div>
+
+                <div class="exp-card">
+                  <div class="card-header">
+                    <div class="company-logo">
+                      <i class="bi bi-laptop"></i>
+                    </div>
+                    <div class="period-badge">2023</div>
+                  </div>
+                  <div class="card-body">
+                    <h3>Epitech Lille — Stages &amp; Immersion</h3>
+                    <p class="company-name">Epitech à Lille</p>
+                    <span class="duration">6 jours</span>
+                    <p class="description">
+                      Journée d'immersion : codage sous JavaScript.<br>
+                      Stage de découverte : codage IA &amp; découverte de la Cybersécurité.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Éducation -->
+          <div class="col-lg-6">
+            <div class="education-section">
+              <div class="section-header">
+                <div class="header-content">
+                  <span class="section-badge">Éducation</span>
+                  <h2>Mon Parcours Académique</h2>
+                </div>
+              </div>
+
+              <div class="education-timeline">
+                <div class="timeline-track">
+
+                  <div class="timeline-item">
+                    <div class="timeline-marker">
+                      <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <div class="timeline-content">
+                      <div class="education-meta">
+                        <span class="year-range">2025 - Présent</span>
+                        <span class="degree-level">Niveau 6 (Bac+3)</span>
+                      </div>
+                      <h4>BUT Réseaux et Télécommunications</h4>
+                      <p class="institution">IUT de Béthune</p>
+                      <p class="description">Formation d'expert en infrastructures numériques, télécommunications et cybersécurité.</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-marker">
+                      <i class="bi bi-book"></i>
+                    </div>
+                    <div class="timeline-content">
+                      <div class="education-meta">
+                        <span class="year-range">2025</span>
+                        <span class="degree-level">Baccalauréat</span>
+                      </div>
+                      <h4>BAC Général et Technologique</h4>
+                      <p class="institution">Lycée Beaupré - Haubourdin</p>
+                      <div class="achievement">
+                        <i class="bi bi-award"></i>
+                        <span>Mention « Assez Bien » et Section européenne.<br>
+                        Spécialités : Mathématiques et NSI (Numérique &amp; Sciences Informatiques).</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-marker">
+                      <i class="bi bi-patch-check-fill"></i>
+                    </div>
+                    <div class="timeline-content">
+                      <div class="education-meta">
+                        <span class="year-range">2022</span>
+                        <span class="degree-level">Brevet</span>
+                      </div>
+                      <h4>Diplôme National du Brevet</h4>
+                      <p class="institution">Collège Jules Ferry - Haubourdin</p>
+                      <div class="achievement">
+                        <i class="bi bi-award"></i>
+                        <span>Mention « Très Bien »</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PORTFOLIO SECTION — COMPÉTENCES BUT R&T
+    ========================================================== -->
+    <section id="portfolio" class="portfolio">
+      <div class="container section-title">
+        <span class="subtitle" data-scramble>Compétences BUT R&amp;T</span>
+        <h2>Mon Portfolio Académique</h2>
+        <p>Découvrez mes projets classés par compétence du BUT, menant directement à mes bilans d'Apprentissage Critique (AC).</p>
+      </div>
+
+      <div class="container">
+        <div class="portfolio-grid">
+
+          <!-- Card 1: Programmer -->
+          <div class="portfolio-card" data-tilt data-tilt-max="6">
+            <div class="portfolio-image-container">
+              <img src="assets/img/portfolio/portfolio-1.webp" alt="Programmer">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Programmer</span>
+                  <h4>Créer des outils et applications informatiques pour les R&amp;T</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="competences/prog-AC.html" title="Voir les AC"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Programmer</h3>
+                <span class="project-year">BUT 1 &amp; 2</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Connecter -->
+          <div class="portfolio-card" data-tilt data-tilt-max="6">
+            <div class="portfolio-image-container">
+              <img src="assets/img/portfolio/portfolio-2.webp" alt="Connecter">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Connecter</span>
+                  <h4>Connecter les entreprises et les usagers</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="competences/ac-connecter.html" title="Voir les AC"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Connecter</h3>
+                <span class="project-year">BUT 1 &amp; 2</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Cisco</span>
+                <span class="tag">Réseaux</span>
+                <span class="tag">ToIP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Administrer -->
+          <div class="portfolio-card" data-tilt data-tilt-max="6">
+            <div class="portfolio-image-container">
+              <img src="assets/img/portfolio/portfolio-3.webp" alt="Administrer">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Administrer</span>
+                  <h4>Administrer les réseaux et l'Internet</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="competences/ac-admin.html" title="Voir les AC"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Administrer</h3>
+                <span class="project-year">BUT 1 &amp; 2</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Système</span>
+                <span class="tag">Linux</span>
+                <span class="tag">LAN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Sécuriser -->
+          <div class="portfolio-card" data-tilt data-tilt-max="6">
+            <div class="portfolio-image-container">
+              <img src="assets/img/portfolio/portfolio-6.jpeg" alt="Sécuriser">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Sécuriser</span>
+                  <h4>Administrer un système d'information sécurisé</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="competences/ac-secu.html" title="Voir les AC"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Sécuriser</h3>
+                <span class="project-year">BUT 2 • Niveau 1</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Cybersécurité</span>
+                <span class="tag">Normes &amp; Remédiation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Surveiller -->
+          <div class="portfolio-card" data-tilt data-tilt-max="6">
+            <div class="portfolio-image-container">
+              <img src="assets/img/portfolio/portfolio-7.jpeg" alt="Surveiller">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Surveiller</span>
+                  <h4>Surveiller un système d'information sécurisé</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="competences/ac-surveiller.html" title="Voir les AC"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Surveiller</h3>
+                <span class="project-year">BUT 2 • Niveau 1</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Monitoring</span>
+                <span class="tag">Gestion d'incidents</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Écrit Réflexif Highlight -->
+          <div class="portfolio-card d-flex flex-column justify-content-between" style="padding: 28px; background: linear-gradient(145deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.12)); border-color: rgba(34, 211, 238, 0.28);">
+            <div>
+              <span class="project-year" style="margin-bottom: 14px; display: inline-block;">Document PDF</span>
+              <h3 style="font-size: 1.45rem; margin-bottom: 12px;">Écrit Réflexif Universitaire</h3>
+              <p style="font-size: 0.94rem; color: #cbd5e1; line-height: 1.65;">
+                Synthèse critique de mon évolution technique, de ma méthodologie de travail et de mes apprentissages au sein du BUT Réseaux &amp; Télécommunications.
+              </p>
+            </div>
+            <div style="margin-top: 22px;">
+              <a href="assets/img/Ecrit-reflexif.pdf" download="Ecrit-reflexif.pdf" class="btn-primary w-100">
+                <i class="bi bi-file-earmark-pdf"></i> Télécharger l'Écrit Réflexif
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- =========================================================
+             PROJETS PERSONNELS — BLENDER 3D & JEU VIDÉO
+        ========================================================== -->
+        <div id="projets-perso" class="section-title" style="margin-top: 110px; margin-bottom: 42px; scroll-margin-top: 100px;">
+          <span class="subtitle" data-scramble>Projets Personnels</span>
+          <h2>Créations 3D &amp; Développement Jeu Vidéo</h2>
+          <p>En dehors de l'IUT, je crée des univers visuels en 3D temps réel et des prototypes interactifs.</p>
+        </div>
+
+        <div class="portfolio-grid-2">
+
+          <!-- Carte 1 : Créations Blender -->
+          <div class="portfolio-card" data-tilt data-tilt-max="5">
+            <div class="portfolio-image-container">
+              <img src="projets perso/comparatif_eclairage_detail.png" alt="Créations Blender">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Créations Blender</span>
+                  <h4>Scène 3D interactive navigable, animation panoramique &amp; rendus HD</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="projets perso/Créations_Blender.html" title="Découvrir les projets 3D"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Créations Blender &amp; Scènes 3D</h3>
+                <span class="project-year">3D Interactive</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Blender</span>
+                <span class="tag">Modélisation 3D</span>
+                <span class="tag">Shaders PBR</span>
+                <span class="tag">A-Frame / GLB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carte 2 : Création Jeu Vidéo -->
+          <div class="portfolio-card" data-tilt data-tilt-max="5">
+            <div class="portfolio-image-container">
+              <img src="projets perso/Logo,Images,Vidéos,3D/Logo_Unreal_Engine.png" alt="Création Jeu Vidéo">
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <span class="project-category">Création Jeu Vidéo</span>
+                  <h4>Démo gameplay Enyo Specimen, UI &amp; Level Design sous Unreal Engine</h4>
+                </div>
+                <div class="portfolio-actions">
+                  <a href="projets perso/Création_Jeu_Vidéo.html" title="Découvrir les projets Jeux Vidéo"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-meta">
+              <div class="portfolio-meta-top">
+                <h3>Création de Jeux Vidéo</h3>
+                <span class="project-year">Unreal Engine</span>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Game Dev</span>
+                <span class="tag">Level Design</span>
+                <span class="tag">Enyo Specimen</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <p>© Copyright <strong>Maël Massin</strong> 2026. Tous droits réservés.</p>
+      <div class="credits">
+        <a href="legal.html">Mentions légales &amp; Crédits</a>
+        <button type="button" class="easter-egg-btn" onclick="if (window.openPacketInvaders) window.openPacketInvaders();" title="Lancer le mini-jeu Packet Invaders">
+          [ &gt;_ Konami Arcade ]
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" class="scroll-top" aria-label="Remonter en haut"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+
+  <!-- Main JS & Animations -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/bg-network.js"></script>
+  <script src="assets/js/konami-game.js"></script>
+</body>
+
+</html>
